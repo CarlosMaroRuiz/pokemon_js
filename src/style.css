@@ -1,0 +1,343 @@
+
+body, html {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: Arial, sans-serif;
+  overflow-x: hidden; 
+}
+
+.container {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 5%; 
+  box-sizing: border-box;
+}
+
+.diagonal-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #f0f0f0;
+  z-index: -2;
+}
+
+.diagonal-color {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #5dcede 0%, #4facfe 100%);
+  clip-path: polygon(0 0%, 65% 0%, 20% 100%, 0% 100%);
+  z-index: -1;
+}
+
+.sparkle {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  width: 30px;
+  height: 30px;
+  color: white;
+  font-size: 30px;
+  animation: sparkle 2s ease-in-out infinite alternate;
+  z-index: 10;
+  content: "✨"; 
+}
+
+@keyframes sparkle {
+  0% { opacity: 0.5; transform: scale(1); }
+  100% { opacity: 1; transform: scale(1.2); }
+}
+
+.left-section {
+  flex: 1.5; 
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  position: relative;
+  min-height: 410px; /* Aumentado para Pokémon más grande */
+  overflow: visible; 
+}
+
+.pikachu-container {
+  text-align: center;
+  color: white;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  margin-left: 50px;
+  transform: scale(1.2); 
+}
+
+.pikachu-container h1 {
+  font-size: clamp(1.5rem, 5vw, 2.5rem); 
+  margin: 20px 0 10px 0;
+  font-weight: bold;
+}
+
+.pikachu-container p {
+  font-size: clamp(0.9rem, 2vw, 1.2rem); 
+  margin: 10px 0;
+  opacity: 0.9;
+}
+
+
+.right-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  z-index: 5;
+  padding-left: 5%; /* Usar porcentaje */
+}
+
+.logo-container {
+  margin-bottom: 30px;
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100px; 
+}
+
+.pokemon-text {
+  color: #333;
+  text-align: center;
+  width: 100%;
+  padding: 0 10px;
+  box-sizing: border-box;
+}
+
+.pokemon-text h2 {
+  font-size: clamp(1.5rem, 5vw, 2rem); /* Tamaño responsivo */
+  margin: 20px 0;
+  color: #2c3e50;
+  font-weight: bold;
+}
+
+.pokemon-text p {
+  font-size: clamp(0.9rem, 2vw, 1.1rem); /* Tamaño responsivo */
+  margin: 15px 0;
+  color: #666;
+  line-height: 1.5;
+}
+
+.pokemon-text button {
+  background: linear-gradient(45deg, #ffcb05, #ffd700);
+  border: none;
+  padding: clamp(10px, 3vw, 15px) clamp(20px, 5vw, 30px); /* Padding responsivo */
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: clamp(0.9rem, 2vw, 1.1rem); 
+  color: #2c3e50;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(255, 203, 5, 0.3);
+  margin-top: 20px;
+}
+
+.pokemon-text button:hover {
+  background: linear-gradient(45deg, #ffd700, #ffed4a);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 203, 5, 0.5);
+}
+
+/* ESTILOS PARA LAS BURBUJAS */
+.bubbles-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 35%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none; 
+  z-index: 1; 
+}
+
+.bubble {
+  position: absolute;
+  bottom: -50px;
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.1)); /* Gradiente para efecto burbuja */
+  border-radius: 50%;
+  box-shadow: 0 0 5px rgba(255, 255, 255, 0.5), inset 0 0 10px rgba(255, 255, 255, 0.3);
+  animation: float-bubble var(--duration, 8s) ease-in infinite var(--delay, 0s);
+  opacity: var(--opacity, 0.6);
+  width: var(--size, 30px);
+  height: var(--size, 30px);
+  left: var(--left, 10%);
+}
+
+
+.bubble::after {
+  content: '';
+  position: absolute;
+  top: 20%;
+  left: 25%;
+  width: 25%;
+  height: 25%;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+  filter: blur(1px);
+}
+
+/* Configuración individual de cada burbuja */
+.bubble:nth-child(1) { --size: 15px; --left: 10%; --duration: 6s; --delay: 0.5s; --opacity: 0.7; }
+.bubble:nth-child(2) { --size: 25px; --left: 20%; --duration: 8s; --delay: 1s; --opacity: 0.5; }
+.bubble:nth-child(3) { --size: 18px; --left: 25%; --duration: 7s; --delay: 2s; --opacity: 0.6; }
+.bubble:nth-child(4) { --size: 22px; --left: 40%; --duration: 9s; --delay: 0s; --opacity: 0.7; }
+.bubble:nth-child(5) { --size: 30px; --left: 65%; --duration: 10s; --delay: 3.5s; --opacity: 0.4; }
+.bubble:nth-child(6) { --size: 12px; --left: 80%; --duration: 6s; --delay: 1.5s; --opacity: 0.8; }
+.bubble:nth-child(7) { --size: 20px; --left: 50%; --duration: 7.5s; --delay: 2.5s; --opacity: 0.6; }
+.bubble:nth-child(8) { --size: 16px; --left: 15%; --duration: 8.5s; --delay: 3s; --opacity: 0.7; }
+.bubble:nth-child(9) { --size: 28px; --left: 35%; --duration: 9.5s; --delay: 0.7s; --opacity: 0.5; }
+.bubble:nth-child(10) { --size: 14px; --left: 75%; --duration: 7s; --delay: 2.3s; --opacity: 0.6; }
+.bubble:nth-child(11) { --size: 24px; --left: 5%; --duration: 8s; --delay: 1.2s; --opacity: 0.7; }
+.bubble:nth-child(12) { --size: 18px; --left: 90%; --duration: 6.5s; --delay: 0.3s; --opacity: 0.6; }
+
+@keyframes float-bubble {
+  0% {
+    transform: translateY(0) scale(1) rotate(0);
+    opacity: var(--opacity);
+  }
+  50% {
+    transform: translateY(-40vh) scale(1.1) rotate(10deg);
+    opacity: var(--opacity);
+  }
+  100% {
+    transform: translateY(-80vh) scale(0.8) rotate(-10deg);
+    opacity: 0;
+  }
+}
+
+
+.pokemon-transition-container {
+  position: relative;
+  overflow: hidden;
+}
+
+
+.pokemon-counter {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  background-color: rgba(0, 0, 0, 0.5);
+  color: white;
+  padding: 5px 10px;
+  border-radius: 10px;
+  font-size: 14px;
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* ESTILOS RESPONSIVOS */
+@media (min-width: 1200px) {
+  .pikachu-container {
+    transform: scale(1.3);
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+    padding: 20px;
+    justify-content: space-around;
+    height: auto; /* Permitir que crezca según el contenido */
+    min-height: 100vh;
+  }
+
+  .diagonal-color {
+    clip-path: polygon(0 0%, 100% 0%, 100% 40%, 0% 60%);
+  }
+
+  .bubbles-container {
+    width: 100%;
+    height: 40%; /* Ajustado para coincidir con el nuevo clip-path */
+    top: 0;
+  }
+
+  .left-section, .right-section {
+    flex: none;
+    width: 100%;
+    padding: 20px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .sparkle {
+    bottom: 10px;
+    right: 10px;
+    font-size: 20px;
+  }
+  
+  
+  .pikachu-container {
+    margin-top: 80px; 
+    margin-left: 0; /* Resetear margen en móvil */
+    transform: scale(1); /* Resetear escala en móviles */
+  }
+  
+  .logo-container {
+    margin-bottom: 20px;
+    margin-top: 40px; 
+  }
+  
+
+  .pikachu-container pokemon-card:nth-child(2) {
+    position: absolute;
+    bottom: -60px;
+    left: 20px;
+    z-index: 8; 
+  }
+}
+
+@media (max-width: 480px) {
+  .diagonal-color {
+    clip-path: polygon(0 0%, 100% 0%, 100% 30%, 0% 50%);
+  }
+  
+  .pokemon-text button {
+    width: 80%; /* Botón más ancho en móviles muy pequeños */
+  }
+  
+  /* Ajustes para Pokémon en pantallas muy pequeñas */
+  .pikachu-container {
+    transform: scale(0.9);
+  }
+}
+
+
+.floating {
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+.fade-in {
+  animation: fadeIn 1s ease-in;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}

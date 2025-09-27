@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pokémones - Todos los Pokémon</title>
+  <link rel="stylesheet" href="pokemones.css">
+</head>
+<body>
+  <div class="app-container">
+ 
+    <div class="diagonal-bg"></div>
+    <div class="diagonal-color"></div>
+    
+
+    <header class="app-header">
+      <div class="logo-container">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/International_Pok%C3%A9mon_logo.svg/1200px-International_Pok%C3%A9mon_logo.svg.png" alt="Pokémon Logo" class="pokemon-logo">
+      </div>
+      
+      <div class="search-container">
+        <input type="text" id="search-input" placeholder="Buscar Pokémon..." class="search-input">
+        <button id="search-button" class="search-button">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+      </div>
+      
+      <nav class="nav-links">
+        <a href="../../../index.html" class="nav-link">Inicio</a>
+        <a href="#" class="nav-link active">Pokémones</a>
+      </nav>
+    </header>
+    
+    <!-- Contenido principal -->
+    <main class="app-content">
+   
+      <div class="section-header fade-in">
+        <h1 class="section-title">Todos los Pokémon</h1>
+        <p class="section-description">Descubre información detallada sobre cada Pokémon. Haz clic en cualquier tarjeta para ver más detalles.</p>
+      </div>
+      
+      <!-- Controles de filtro y visualización -->
+      <div class="controls fade-in">
+        <div class="sort-controls">
+          <label for="sort-select">Ordenar por:</label>
+          <select id="sort-select" class="sort-select">
+            <option value="id">Número</option>
+            <option value="name">Nombre</option>
+          </select>
+        </div>
+        
+        <div class="view-controls">
+          <button id="grid-view" class="view-button active" aria-label="Vista de cuadrícula">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7"></rect>
+              <rect x="14" y="3" width="7" height="7"></rect>
+              <rect x="14" y="14" width="7" height="7"></rect>
+              <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+          </button>
+          <button id="list-view" class="view-button" aria-label="Vista de lista">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="8" y1="6" x2="21" y2="6"></line>
+              <line x1="8" y1="12" x2="21" y2="12"></line>
+              <line x1="8" y1="18" x2="21" y2="18"></line>
+              <line x1="3" y1="6" x2="3.01" y2="6"></line>
+              <line x1="3" y1="12" x2="3.01" y2="12"></line>
+              <line x1="3" y1="18" x2="3.01" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+      
+      <!-- Grid de Pokémon -->
+      <div id="pokemon-grid" class="pokemon-grid fade-in">
+    
+        <div class="loading-message">
+          <div class="pokeball-loader"></div>
+          <p>Cargando Pokémon...</p>
+        </div>
+      </div>
+      
+      <!-- Paginación -->
+      <div class="pagination fade-in">
+        <button id="prev-page" class="pagination-button" disabled>
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+          Anterior
+        </button>
+        <span id="page-indicator" class="page-indicator">Página 1 de 40</span>
+        <button id="next-page" class="pagination-button">
+          Siguiente
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+      </div>
+    </main>
+    
+    <!-- Componente de detalle (modal) -->
+    <pokemon-detail id="pokemon-detail" loading></pokemon-detail>
+
+    <button id="back-to-top" class="back-to-top-button" aria-label="Volver al inicio">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="18 15 12 9 6 15"></polyline>
+      </svg>
+    </button>
+  </div>
+
+
+  <script src="pokemones.js" type="module"></script>
+</body>
+</html>

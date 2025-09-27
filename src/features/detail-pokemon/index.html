@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detalle del Pokémon</title>
+  <link rel="stylesheet" href="detail.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Fondo diagonal -->
+    <div class="diagonal-bg"></div>
+    <div class="diagonal-color"></div>
+    
+
+    <header class="app-header">
+      <div class="logo-container">
+        <a href="../../../index.html">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/International_Pok%C3%A9mon_logo.svg/1200px-International_Pok%C3%A9mon_logo.svg.png" alt="Pokémon Logo" class="pokemon-logo">
+        </a>
+      </div>
+      
+      <nav class="nav-links">
+        <a href="../../../index.html" class="nav-link">Inicio</a>
+        <a href="../pokemones/index.html" class="nav-link">Pokémones</a>
+        <a href="#" class="nav-link active">Detalle</a>
+      </nav>
+    </header>
+    
+    <!-- Contenido principal -->
+    <main class="detail-content">
+      <!-- Botón de regreso -->
+      <div class="back-button-container">
+        <button id="back-button" class="back-button" onclick="history.back()">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          Volver
+        </button>
+      </div>
+      
+      <!-- Cargando -->
+      <div id="loading-container" class="loading-container">
+        <div class="pokeball-loader"></div>
+        <p>Cargando información del Pokémon...</p>
+      </div>
+      
+      <!-- Contenedor de detalle del Pokémon -->
+      <div id="pokemon-detail" class="pokemon-detail-container">
+        <!-- El contenido se generará dinámicamente -->
+      </div>
+      
+ 
+      <div id="evolution-section" class="evolution-section">
+        <h2 class="section-title">Cadena de evolución</h2>
+        <div id="evolution-chain" class="evolution-chain">
+          <!-- La cadena de evolución se generará dinámicamente -->
+        </div>
+      </div>
+      
+
+      <div id="moves-section" class="moves-section">
+        <h2 class="section-title">Movimientos</h2>
+        <div class="moves-filter">
+          <input type="text" id="moves-search" class="moves-search" placeholder="Buscar movimiento...">
+          <select id="moves-sort" class="moves-sort">
+            <option value="name">Nombre</option>
+            <option value="power">Poder</option>
+            <option value="accuracy">Precisión</option>
+            <option value="pp">PP</option>
+          </select>
+        </div>
+        <div id="moves-list" class="moves-list">
+         
+        </div>
+      </div>
+      
+   
+      <div id="locations-section" class="locations-section">
+        <h2 class="section-title">Ubicaciones</h2>
+        <div id="locations-list" class="locations-list">
+         
+        </div>
+      </div>
+    </main>
+    
+   
+    <button id="back-to-top" class="back-to-top-button" aria-label="Volver al inicio">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="18 15 12 9 6 15"></polyline>
+      </svg>
+    </button>
+  </div>
+
+  <script src="detail.js" type="module"></script>
+</body>
+</html>
